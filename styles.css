@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
   font-family: "DM Sans", "Segoe UI", sans-serif;
-  background: #111a27;
+  background: #151b2b;
   color: #e8edf5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --surface: #192433;
-  --surface-raised: #222f40;
+  --surface: #1d2637;
+  --surface-raised: #283444;
   --stroke: rgba(167, 187, 211, .12);
   --muted: #9aa8b9;
   --accent: #b7c3d2;
@@ -189,9 +189,9 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
 .chart-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 11px; color: #9aa8b9; font-size: 10px; }
 .chart-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .chart-legend i { width: 8px; height: 8px; border-radius: 2px; }
-.legend-prospects { background: #818d9e; }
-.legend-leads { background: #aeb9c8; }
-.legend-customers { background: #e2e8f0; }
+.legend-prospects { background: #656e7d; }
+.legend-leads { background: #80899a; }
+.legend-customers { background: #b7bdc9; }
 
 .chart {
   position: relative;
@@ -209,7 +209,7 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
   background-size: 20% 100%;
 }
 .chart-row { position: relative; z-index: 1; display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 30px; }
-.chart-month { color: #c2ccd8; font-size: 10px; text-align: right; }
+.chart-month { color: #e1e6ed; font-size: 10px; text-align: right; }
 .bar-track { height: 100%; min-height: 27px; display: flex; align-items: stretch; background: rgba(5, 11, 19, .23); }
 .bar-stack {
   display: flex;
@@ -221,11 +221,11 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
   box-shadow: 0 5px 16px rgba(0, 0, 0, .12);
 }
 .bar-segment { display: block; min-width: 0; }
-.bar-segment.prospects { background: #657184; }
-.bar-segment.leads { background: #929eaf; }
-.bar-segment.customers { background: #c1cad6; }
+.bar-segment.prospects { background: #656e7d; }
+.bar-segment.leads { background: #80899a; }
+.bar-segment.customers { background: #b7bdc9; }
 .bar-stack:hover { filter: brightness(1.16); }
-.chart-axis { display: flex; justify-content: space-between; margin: 8px 8px 0 68px; color: #aab6c5; font-size: 9px; }
+.chart-axis { display: flex; justify-content: space-between; margin: 8px 8px 0 68px; color: #e1e6ed; font-size: 9px; }
 
 .summary-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; }
 .metric-card {
@@ -233,12 +233,12 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
   padding: 14px 14px 12px;
   border: 1px solid rgba(229, 236, 245, .12);
   border-radius: 10px;
-  background: linear-gradient(135deg, #7a8798, #637084);
+  background: #747c89;
   box-shadow: 0 12px 25px rgba(0, 0, 0, .17);
   color: #f4f6f9;
 }
-.metric-leads { background: linear-gradient(135deg, #79869a, #657286); }
-.metric-customers { background: linear-gradient(135deg, #8490a0, #6d798c); }
+.metric-leads { background: #8d94a4; }
+.metric-customers { background: #bcc2ce; }
 .metric-top { display: flex; align-items: center; gap: 8px; }
 .metric-icon { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; background: rgba(23, 33, 46, .22); color: #e2e8f0; }
 .metric-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -261,9 +261,9 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
   background: transparent;
   cursor: pointer;
 }
-.range-input::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(to right, #c0cad7 0 var(--range-progress), #4a586a var(--range-progress) 100%); }
-.range-input::-moz-range-track { height: 8px; border-radius: 99px; background: #4a586a; }
-.range-input::-moz-range-progress { height: 8px; border-radius: 99px; background: #c0cad7; }
+.range-input::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(to right, #b9bdc9 0 var(--range-progress), #4a5666 var(--range-progress) 100%); }
+.range-input::-moz-range-track { height: 8px; border-radius: 99px; background: #4a5666; }
+.range-input::-moz-range-progress { height: 8px; border-radius: 99px; background: #b9bdc9; }
 .range-input::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
@@ -357,7 +357,7 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
 
 /* Compact dashboard layout. */
 body {
-  background: #111b2b;
+  background: linear-gradient(160deg, #151b2b 0%, #1c2838 100%);
 }
 
 .app-shell {
@@ -378,7 +378,7 @@ body {
   gap: 5px;
   padding: 14px 13px 17px;
   border-radius: 10px;
-  background: #1b2737;
+  background: #1a2334;
   box-shadow: none;
 }
 .field-label { margin: 0; font-size: 7px; }
@@ -388,7 +388,7 @@ body {
   padding: 0 8px;
   border-radius: 5px;
   font-size: 8px;
-  background: #263445;
+  background: #283444;
 }
 .language-control .select-control { padding-left: 25px; }
 .language-flag { left: 8px; width: 12px; height: 8px; }
@@ -413,7 +413,7 @@ body {
 }
 .panel {
   border-radius: 11px;
-  background: #192536;
+  background: #1d2637;
   box-shadow: none;
 }
 .chart-card {
@@ -441,9 +441,9 @@ body {
 .chart-month { font-size: 7px; }
 .bar-track { min-height: 30px; background: transparent; }
 .bar-stack { min-width: 0; border-radius: 0; box-shadow: none; }
-.bar-segment.prospects { background: #687485; }
-.bar-segment.leads { background: #8996a7; }
-.bar-segment.customers { background: #b6c2d0; }
+.bar-segment.prospects { background: #656e7d; }
+.bar-segment.leads { background: #80899a; }
+.bar-segment.customers { background: #b7bdc9; }
 .chart-axis {
   position: relative;
   display: block;
@@ -462,17 +462,17 @@ body {
 .metric-card {
   padding: 9px 9px 8px;
   border-radius: 5px;
-  background: #7d8999;
+  background: #747c89;
 }
-.metric-leads { background: #8995a5; }
-.metric-customers { background: #9aa6b5; }
+.metric-leads { background: #8d94a4; }
+.metric-customers { background: #bcc2ce; }
 .metric-top { gap: 5px; }
 .metric-icon { width: 15px; height: 15px; border-radius: 3px; }
 .metric-icon svg { width: 11px; height: 11px; }
 .metric-top h2 { color: #202c3b; font-size: 10px; font-weight: 700; }
 .metric-share { font-size: 9px; }
 .metric-value { margin: 5px 0 4px; font-size: 20px; }
-.progress-track { height: 7px; }
+.progress-track { height: 7px; background: #4a5666; }
 .rates-card { gap: 15px; padding: 15px 12px 13px; }
 .rate-control { position: relative; }
 .rate-control label { display: block; margin: 0 0 6px; font-size: 7px; }
