@@ -18,23 +18,7 @@ const translations = {
     formulaNote: 'Прогноза: оборот ÷ средна поръчка → клиенти → потенциални клиенти → контакти',
     people: 'души', month: 'Месец', months: 'Месеци', selectDate: 'Изберете дата', day: 'ден', days: 'дни',
     invalidDates: 'Крайната дата трябва да е след началната.'
-  },
-  de: {
-    language: 'Sprache', currency: 'Währung', campaignStart: 'Kampagnenstart', campaignEnd: 'Kampagnenende',
-    totalRevenue: 'Gesamtumsatz', avgOrderValue: 'Durchschnittlicher Bestellwert', liveHint: 'Deine Prognose wird bei jeder Änderung aktualisiert.',
-    live: 'Live-Prognose', eyebrow: 'KAMPAGNENPLANER', title: 'Lead-Prognose', projection: 'PROGNOSE',
-    chartTitle: 'Zielgruppen-Trichter', prospects: 'Kontakte', leads: 'Leads', customers: 'Kunden',
-    leadResponseRate: 'Lead-Antwortrate', prospectResponseRate: 'Kontakt-Antwortrate',
-    formulaNote: 'Prognose: Umsatz ÷ Bestellwert → Kunden → Leads → Kontakte',
-    people: 'Personen', month: 'Monat', selectDate: 'Datum auswählen', day: 'Tag', days: 'Tage',
-    invalidDates: 'Das Kampagnenende muss nach dem Startdatum liegen.'
   }
-};
-
-const languageLocales = {
-  en: { number: 'en-US', date: 'en-GB', duration: 'en-US' },
-  bg: { number: 'bg-BG', date: 'bg-BG', duration: 'bg-BG' },
-  de: { number: 'de-DE', date: 'de-DE', duration: 'de-DE' }
 };
 
 const currencyOptions = {
@@ -51,7 +35,8 @@ const currencySelect = $('currency');
 let language = languageSelect.value;
 
 function formatNumber(value, maximumFractionDigits = 0) {
-  return new Intl.NumberFormat(languageLocales[language].number, { maximumFractionDigits }).format(value);
+  const locale = language === 'bg' ? 'bg-BG' : 'en-US';
+  return new Intl.NumberFormat(locale, { maximumFractionDigits }).format(value);
 }
 
 function formatMoney(value) {
@@ -68,9 +53,7 @@ function setLanguage(nextLanguage) {
   document.documentElement.lang = language;
   $('language-flag').innerHTML = language === 'bg'
     ? '<svg viewBox="0 0 24 16" role="img" aria-label="Bulgarian flag"><rect width="24" height="16" fill="#d62612"/><rect width="24" height="10.67" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#00966e"/></svg>'
-    : language === 'de'
-      ? '<svg viewBox="0 0 24 16" role="img" aria-label="German flag"><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>'
-      : '<svg viewBox="0 0 24 16" role="img" aria-label="United States flag"><rect width="24" height="16" fill="#fff"/><path fill="#b22234" d="M0 0h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24V16H0"/><rect width="10" height="8.62" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.7" r=".42"/><circle cx="5" cy="1.7" r=".42"/><circle cx="8" cy="1.7" r=".42"/><circle cx="3.5" cy="3.8" r=".42"/><circle cx="6.5" cy="3.8" r=".42"/><circle cx="2" cy="6" r=".42"/><circle cx="5" cy="6" r=".42"/><circle cx="8" cy="6" r=".42"/></g></svg>';
+    : '<svg viewBox="0 0 24 16" role="img" aria-label="United States flag"><rect width="24" height="16" fill="#fff"/><path fill="#b22234" d="M0 0h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24V16H0"/><rect width="10" height="8.62" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.7" r=".42"/><circle cx="5" cy="1.7" r=".42"/><circle cx="8" cy="1.7" r=".42"/><circle cx="3.5" cy="3.8" r=".42"/><circle cx="6.5" cy="3.8" r=".42"/><circle cx="2" cy="6" r=".42"/><circle cx="5" cy="6" r=".42"/><circle cx="8" cy="6" r=".42"/></g></svg>';
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.dataset.i18n;
     element.textContent = translations[language][key];
@@ -91,9 +74,8 @@ function getCampaignDates() {
 }
 
 function updateDateDisplays() {
-  const locale = languageLocales[language].date;
-  const formatter = new Intl.DateTimeFormat(locale, { day: '2-digit', year: 'numeric' });
-  const monthFormatter = new Intl.DateTimeFormat(locale, { month: 'long' });
+  const locale = language === 'bg' ? 'bg-BG' : 'en-GB';
+  const formatter = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short', year: 'numeric' });
   ['campaign-start', 'campaign-end'].forEach(id => {
     const value = $(id).value;
     const date = value ? new Date(`${value}T00:00:00`) : null;
@@ -117,7 +99,8 @@ function formatCampaignDuration() {
   }
 
   error.hidden = true;
-  const dateFormatter = new Intl.DateTimeFormat(languageLocales[language].duration, { month: 'long', day: 'numeric', year: 'numeric' });
+  const locale = language === 'bg' ? 'bg-BG' : 'en-US';
+  const dateFormatter = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', year: 'numeric' });
   const durationLabel = dates.days === 1 ? translations[language].day : translations[language].days;
   $('campaign-duration').innerHTML = `${dateFormatter.format(dates.start)} – ${dateFormatter.format(dates.end)} <span>·</span> ${formatNumber(dates.days)} ${durationLabel}`;
   return true;
