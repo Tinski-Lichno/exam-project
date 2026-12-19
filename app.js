@@ -6,7 +6,7 @@ const translations = {
     chartTitle: 'Audience funnel', prospects: 'Prospects', leads: 'Leads', customers: 'Customers',
     leadResponseRate: 'Lead Response Rate', prospectResponseRate: 'Prospect Response Rate',
     formulaNote: 'Forecast: revenue ÷ order value → customers → leads → prospects',
-    people: 'people', month: 'Month', selectDate: 'Select a date', day: 'day', days: 'days',
+    people: 'people', month: 'Month', months: 'Months', selectDate: 'Select a date', day: 'day', days: 'days',
     invalidDates: 'Campaign end must be after the start date.'
   },
   bg: {
@@ -16,7 +16,7 @@ const translations = {
     chartTitle: 'Фуния на аудиторията', prospects: 'Контакти', leads: 'Потенциални клиенти', customers: 'Клиенти',
     leadResponseRate: 'Процент отговор от потенциални клиенти', prospectResponseRate: 'Процент отговор от контакти',
     formulaNote: 'Прогноза: оборот ÷ средна поръчка → клиенти → потенциални клиенти → контакти',
-    people: 'души', month: 'Месец', selectDate: 'Изберете дата', day: 'ден', days: 'дни',
+    people: 'души', month: 'Месец', months: 'Месеци', selectDate: 'Изберете дата', day: 'ден', days: 'дни',
     invalidDates: 'Крайната дата трябва да е след началната.'
   },
   de: {
@@ -100,10 +100,9 @@ function updateDateDisplays() {
     const parts = date && Number.isFinite(date.getTime())
       ? Object.fromEntries(formatter.formatToParts(date).map(part => [part.type, part.value]))
       : null;
-    const month = parts ? Array.from(monthFormatter.format(date)).slice(0, 3).join('') : '';
     $(`${id}-display`).textContent = !value
       ? translations[language].selectDate
-      : parts ? `${parts.day}-${month}-${parts.year}` : value;
+      : parts ? `${parts.day}-${Array.from(parts.month).slice(0, 3).join('')}-${parts.year}` : value;
   });
 }
 
@@ -172,7 +171,7 @@ function drawChart(prospects, leads, customers) {
         </div>
       </div>`);
   }
-  chart.innerHTML = rows.join('');
+  chart.innerHTML = `<span class="chart-y-label">${t.months}</span>${rows.join('')}`;
   chart.setAttribute('aria-label', `${t.chartTitle}: ${formatNumber(prospects)} ${t.prospects.toLowerCase()}, ${formatNumber(leads)} ${t.leads.toLowerCase()}, ${formatNumber(customers)} ${t.customers.toLowerCase()}`);
 
   const rawStep = maxValue / 6;

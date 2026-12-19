@@ -64,7 +64,7 @@ button, input, select { font: inherit; }
 
 .brand-icon svg { width: 21px; height: 21px; fill: currentColor; }
 .brand-name { color: #8190a3; font-size: 22px; font-weight: 800; letter-spacing: -.8px; }
-.brand-name span { color: #e8edf5; font-weight: 600; }
+.brand-name span { color: #e8edf5; font-weight: 400; }
 
 .settings-card {
   display: grid;
@@ -82,6 +82,12 @@ button, input, select { font: inherit; }
   font-size: 11px;
   font-weight: 700;
 }
+.field-label[for="language"],
+.field-label[for="currency"],
+.field-label[for="campaign-start"],
+.field-label[for="campaign-end"],
+.field-label[for="revenue"],
+.field-label[for="order-value"] { font-weight: 400; }
 
 .field-label:not(:first-child) { margin-top: 8px; }
 
@@ -207,6 +213,18 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
   pointer-events: none;
   background-image: linear-gradient(to right, rgba(159, 178, 200, .12) 1px, transparent 1px);
   background-size: 20% 100%;
+}
+.chart-y-label {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: -12px;
+  color: #e1e6ed;
+  font-size: 9px;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  pointer-events: none;
 }
 .chart-row { position: relative; z-index: 1; display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 30px; }
 .chart-month { color: #e1e6ed; font-size: 10px; text-align: right; }
@@ -439,11 +457,10 @@ body {
   gap: 4px;
   min-height: 30px;
 }
-.chart-month { font-size: 7px; }
+.chart-month, .chart-y-label { font-size: 7px; }
 .bar-track { min-height: 30px; background: transparent; }
 .bar-stack {
   min-width: 0;
-  border: 1px solid rgba(215, 223, 233, .35);
   border-radius: 0;
   box-shadow: none;
 }
@@ -604,11 +621,6 @@ body {
   .app-shell { padding: 12px; }
   .summary-stack { grid-template-columns: 1fr; }
   .chart-axis { font-size: 10px; }
-  .chart-axis span:nth-child(even) { display: none; }
-}
-
-@media (min-width: 851px) and (max-width: 1050px) {
-  .chart-axis span:nth-child(even) { display: none; }
 }
 
 .date-input { position: relative; min-width: 0; }
