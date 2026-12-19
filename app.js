@@ -138,11 +138,11 @@ function drawChart(prospects, leads, customers) {
       <div class="chart-row">
         <span class="chart-month">${index + 1}</span>
         <div class="bar-track">
-          <div class="bar-stack" style="width:${width}%" role="img" tabindex="0" aria-label="${title}">
+          <div class="bar-stack" style="width:${width}%" role="img" tabindex="0" aria-label="${title}" aria-describedby="chart-tooltip-${index + 1}">
             <span class="bar-segment leads" style="width:${leadWidth}%"></span>
             <span class="bar-segment customers" style="width:${customerWidth}%"></span>
           </div>
-          <div class="chart-tooltip" aria-hidden="true">
+          <div class="chart-tooltip" id="chart-tooltip-${index + 1}" role="tooltip">
             <div>${month}</div>
             <div>${t.prospects}: ${formatNumber(periodProspects)}</div>
             <div>${t.leads}: ${formatNumber(periodLeads)}</div>
