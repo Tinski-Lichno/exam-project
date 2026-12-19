@@ -212,18 +212,19 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
 .chart-month { color: #e1e6ed; font-size: 10px; text-align: right; }
 .bar-track { height: 100%; min-height: 27px; display: flex; align-items: stretch; background: rgba(5, 11, 19, .23); }
 .bar-stack {
+  position: relative;
   display: flex;
   min-width: 3px;
   height: 100%;
   overflow: hidden;
   border-radius: 0 4px 4px 0;
+  background: #656e7d;
   transition: width .35s ease;
   box-shadow: 0 5px 16px rgba(0, 0, 0, .12);
 }
-.bar-segment { display: block; min-width: 0; }
-.bar-segment.prospects { background: #656e7d; }
-.bar-segment.leads { background: #80899a; }
-.bar-segment.customers { background: #b7bdc9; }
+.bar-segment { position: absolute; left: 0; }
+.bar-segment.leads { top: 3px; bottom: 3px; background: #80899a; }
+.bar-segment.customers { top: 6px; bottom: 6px; background: #b7bdc9; }
 .bar-stack:hover { filter: brightness(1.16); }
 .chart-axis { display: flex; justify-content: space-between; margin: 8px 8px 0 68px; color: #e1e6ed; font-size: 9px; }
 
@@ -440,10 +441,12 @@ body {
 }
 .chart-month { font-size: 7px; }
 .bar-track { min-height: 30px; background: transparent; }
-.bar-stack { min-width: 0; border-radius: 0; box-shadow: none; }
-.bar-segment.prospects { background: #656e7d; }
-.bar-segment.leads { background: #80899a; }
-.bar-segment.customers { background: #b7bdc9; }
+.bar-stack {
+  min-width: 0;
+  border: 1px solid rgba(215, 223, 233, .35);
+  border-radius: 0;
+  box-shadow: none;
+}
 .chart-axis {
   position: relative;
   display: block;
@@ -544,16 +547,16 @@ body {
   gap: 18px;
 }
 .chart-card { padding: 36px calc(33% + 28px) 25px 16px; }
-.chart { gap: 7px; }
-.chart::before { left: 25px; background-size: 16% 100%, 100% 48px; }
+.chart { gap: 4px; }
+.chart::before { left: 16px; background-size: 16% 100%, 100% 41px; }
 .chart-row {
-  grid-template-columns: 19px minmax(0, 1fr);
-  gap: 6px;
-  min-height: 41px;
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: 4px;
+  min-height: 37px;
 }
-.chart-month { font-size: 11px; }
-.bar-track { min-height: 41px; }
-.chart-axis { margin: 10px 0 0 25px; font-size: 11px; }
+.chart-month { font-size: 8px; }
+.bar-track { min-height: 37px; }
+.chart-axis { margin: 10px 0 0 16px; font-size: 11px; }
 .summary-stack { gap: 12px; margin: 20px 18px 20px 0; }
 .metric-card { padding: 14px; }
 .metric-top { gap: 7px; }
@@ -583,9 +586,9 @@ body {
   .mobile-header { display: none; }
   .dashboard-grid { display: flex; flex-direction: column; gap: 16px; }
   .chart-card { min-height: 0; padding: 30px 24px 28px 16px; }
-  .chart { gap: 7px; margin: 0; padding: 0; }
-  .chart-row { grid-template-columns: 19px minmax(0, 1fr); gap: 6px; min-height: 41px; }
-  .chart-axis { margin: 10px 0 0 25px; font-size: 11px; }
+  .chart { gap: 4px; margin: 0; padding: 0; }
+  .chart-row { grid-template-columns: 12px minmax(0, 1fr); gap: 4px; min-height: 37px; }
+  .chart-axis { margin: 10px 0 0 16px; font-size: 11px; }
   .summary-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; gap: 12px; margin: 0; }
   .metric-card { min-height: 0; padding: 14px; }
   .metric-top { flex-wrap: wrap; }
