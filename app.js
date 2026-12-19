@@ -129,9 +129,9 @@ function drawChart(prospects, leads, customers) {
     const periodProspects = Math.round(prospects * portion);
     const periodLeads = Math.min(periodProspects, Math.round(leads * portion));
     const periodCustomers = Math.min(periodLeads, Math.round(customers * portion));
-    const prospectOnly = Math.max(0, periodProspects - periodLeads);
-    const leadOnly = Math.max(0, periodLeads - periodCustomers);
     const width = prospects > 0 ? Math.min(100, periodProspects / maxValue * 100) : 0;
+    const leadWidth = periodProspects > 0 ? periodLeads / periodProspects * 100 : 0;
+    const customerWidth = periodProspects > 0 ? periodCustomers / periodProspects * 100 : 0;
     const month = `${t.month} #${index + 1}`;
     const title = `${month}, ${t.prospects}: ${formatNumber(periodProspects)}, ${t.leads}: ${formatNumber(periodLeads)}, ${t.customers}: ${formatNumber(periodCustomers)}`;
     rows.push(`
@@ -139,9 +139,8 @@ function drawChart(prospects, leads, customers) {
         <span class="chart-month">${index + 1}</span>
         <div class="bar-track">
           <div class="bar-stack" style="width:${width}%" role="img" tabindex="0" aria-label="${title}">
-            <span class="bar-segment customers" style="flex:${periodCustomers}"></span>
-            <span class="bar-segment leads" style="flex:${leadOnly}"></span>
-            <span class="bar-segment prospects" style="flex:${prospectOnly}"></span>
+            <span class="bar-segment leads" style="width:${leadWidth}%"></span>
+            <span class="bar-segment customers" style="width:${customerWidth}%"></span>
           </div>
           <div class="chart-tooltip" aria-hidden="true">
             <div>${month}</div>
