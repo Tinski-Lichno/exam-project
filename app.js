@@ -91,13 +91,19 @@ function getCampaignDates() {
 }
 
 function updateDateDisplays() {
-  const formatter = new Intl.DateTimeFormat(languageLocales[language].date, { day: 'numeric', month: 'long', year: 'numeric' });
+  const locale = languageLocales[language].date;
+  const formatter = new Intl.DateTimeFormat(locale, { day: '2-digit', year: 'numeric' });
+  const monthFormatter = new Intl.DateTimeFormat(locale, { month: 'long' });
   ['campaign-start', 'campaign-end'].forEach(id => {
     const value = $(id).value;
     const date = value ? new Date(`${value}T00:00:00`) : null;
+    const parts = date && Number.isFinite(date.getTime())
+      ? Object.fromEntries(formatter.formatToParts(date).map(part => [part.type, part.value]))
+      : null;
+    const month = parts ? Array.from(monthFormatter.format(date)).slice(0, 3).join('') : '';
     $(`${id}-display`).textContent = !value
       ? translations[language].selectDate
-      : Number.isFinite(date.getTime()) ? formatter.format(date) : value;
+      : parts ? `${parts.day}-${month}-${parts.year}` : value;
   });
 }
 
