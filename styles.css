@@ -649,5 +649,26 @@ body {
   visibility: hidden;
   pointer-events: none;
 }
-.bar-stack:hover + .chart-tooltip,
-.bar-stack:focus-visible + .chart-tooltip { visibility: visible; }
+.chart-tooltip::before,
+.chart-tooltip::after {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  content: "";
+  transform: translateY(-50%);
+}
+.chart-tooltip::before {
+  left: -8px;
+  border-top: 8px solid transparent;
+  border-right: 8px solid #aeb9c8;
+  border-bottom: 8px solid transparent;
+}
+.chart-tooltip::after {
+  left: -6px;
+  border-top: 7px solid transparent;
+  border-right: 7px solid #6b7788;
+  border-bottom: 7px solid transparent;
+}
+.bar-track:hover .chart-tooltip,
+.bar-track:focus-within .chart-tooltip { visibility: visible; }
